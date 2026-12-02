@@ -110,33 +110,69 @@ if (sections.length && "IntersectionObserver" in window) {
   sections.forEach((section) => navObserver.observe(section));
 }
 
-// Extracts carousel
+// Extracts carousel (coverflow)
 document.querySelectorAll(".carousel").forEach((carousel) => {
   const track = carousel.querySelector(".track");
-  const section = carousel.closest("section");
-  const buttons = section.querySelectorAll(".car-btn");
   const cards = Array.from(track.children);
+  const prev = carousel.querySelector(".car-prev");
+  const next = carousel.querySelector(".car-next");
+  let active = 0;
+
+  const meta = document.createElement("div");
+  meta.className = "car-meta";
   const dots = document.createElement("div");
   dots.className = "car-dots";
-  dots.setAttribute("aria-hidden", "true");
-  cards.forEach(() => dots.appendChild(document.createElement("span")));
-  carousel.appendChild(dots);
-
-  const step = () => (cards[0] ? cards[0].getBoundingClientRect().width + 20 : track.clientWidth);
-  const update = () => {
-    const max = track.scrollWidth - track.clientWidth - 4;
-    buttons.forEach((b) => {
-      b.disabled = Number(b.dataset.dir) < 0 ? track.scrollLeft <= 4 : track.scrollLeft >= max;
-    });
-    const index = Math.round(track.scrollLeft / step());
-    Array.from(dots.children).forEach((d, i) => d.classList.toggle("on", i === Math.min(index, cards.length - 1)));
-  };
-  buttons.forEach((b) => b.addEventListener("click", () => track.scrollBy({ left: Number(b.dataset.dir) * step(), behavior: "smooth" })));
-  track.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); track.scrollBy({ left: step() }); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); track.scrollBy({ left: -step() }); }
+  const count = document.createElement("span");
+  count.className = "car-count";
+  count.setAttribute("aria-live", "polite");
+  cards.forEach((card, i) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Aller à l'extrait ${i + 1}`);
+    dot.addEventListener("click", () => goTo(i));
+    dots.appendChild(dot);
   });
-  track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+  meta.append(count, dots);
+  carousel.appendChild(meta);
+
+  const pad = (n) => String(n).padStart(2, "0");
+  function goTo(i) {
+    const card = cards[Math.max(0, Math.min(i, cards.length - 1))];
+    track.scrollTo({ left: card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2, behavior: "smooth" });
+  }
+  function update() {
+    const center = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, dist = Infinity;
+    cards.forEach((card, i) => {
+      const d = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
+      if (d < dist) { dist = d; best = i; }
+    });
+    active = best;
+    cards.forEach((card, i) => {
+      card.classList.toggle("is-active", i === active);
+      card.classList.toggle("is-left", i < active);
+      card.classList.toggle("is-right", i > active);
+    });
+    Array.from(dots.children).forEach((d, i) => d.classList.toggle("on", i === active));
+    count.innerHTML = `<b>${pad(active + 1)}</b> / ${pad(cards.length)}`;
+    prev.disabled = active === 0;
+    next.disabled = active === cards.length - 1;
+  }
+
+  prev.addEventListener("click", () => goTo(active - 1));
+  next.addEventListener("click", () => goTo(active + 1));
+  cards.forEach((card, i) => card.addEventListener("click", () => { if (i !== active) goTo(i); }));
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); goTo(active + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); goTo(active - 1); }
+  });
+  let ticking = false;
+  track.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { update(); ticking = false; });
+  }, { passive: true });
   window.addEventListener("resize", update);
+  window.addEventListener("load", update);
   update();
 });
