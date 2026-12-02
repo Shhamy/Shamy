@@ -10,15 +10,41 @@
     <meta property="og:title" content="Shamy | Humoriste à Montréal">
     <meta property="og:description" content="Stand-up, musique et projets vivants. Prochain show : RECAP.2026, le 12 décembre.">
     <meta property="og:image" content="https://shhamy.github.io/Shamy/assets/shamy-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="fr_CA">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Shamy | Humoriste à Montréal">
     <meta name="twitter:image" content="https://shhamy.github.io/Shamy/assets/shamy-og.jpg">
+    <link rel="canonical" href="https://shhamy.github.io/Shamy/">
+    <meta property="og:url" content="https://shhamy.github.io/Shamy/">
     <meta name="theme-color" content="#170e1c">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="assets/shamy-favicon.png">
     <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Shamy",
+      "alternateName": ["Nassim Tiaibia", "Shamy N", "shamynt_"],
+      "jobTitle": "Humoriste",
+      "description": "Humoriste, musicien et producteur basé à Montréal. Stand-up, musique et projets vivants.",
+      "url": "https://shhamy.github.io/Shamy/",
+      "image": "https://shhamy.github.io/Shamy/assets/shamy-og.jpg",
+      "email": "mailto:Shamynpro@gmail.com",
+      "homeLocation": { "@type": "Place", "name": "Montréal, Québec" },
+      "sameAs": [
+        "https://www.instagram.com/shamynt_/",
+        "https://www.tiktok.com/@shamynt_",
+        "https://www.youtube.com/@shamytv1228",
+        "https://www.twitch.tv/Shamytv",
+        "https://open.spotify.com/album/5H4z5VZfyiTPZnjE9WhQjB"
+      ]
+    }
+    </script>
   </head>
   <body>
     <header class="site-header rise">
@@ -31,6 +57,7 @@
           <a href="#bio">Bio</a>
           <a href="pro.html">Pro</a>
           <a href="medias.html">Médias</a>
+          <a href="presse.html">Presse</a>
         </nav>
         <a class="button button-primary button-small" href="pro.html#demande">Me booker</a>
       </div>
@@ -202,15 +229,11 @@
             <p style="font-size: 17px">Les prochaines dates avant tout le monde, les sorties et les rabais pour les abonnés. Pas de bruit inutile.</p>
           </div>
           <div style="flex: 1 1 380px; min-width: 0">
-            <form class="newsletter-form js-form" action="https://api.web3forms.com/submit" method="post">
-              <input type="hidden" name="access_key" value="dfb72ff6-ff1e-41c3-a7f5-b4ad7f6306fc">
-              <input type="hidden" name="subject" value="Nouvelle inscription infolettre - Shamy">
-              <input type="hidden" name="from_name" value="Infolettre Shamy">
-              <input type="hidden" name="name" value="Inscription infolettre">
-              <input type="hidden" name="message" value="Nouvelle inscription à l'infolettre de Shamy.">
-              <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off">
+            <form class="newsletter-form js-ml" action="https://assets.mailerlite.com/jsonp/2836790/forms/205767575098886093/subscribe" method="post">
               <label for="newsletter-email" class="sr-only">Ton courriel</label>
-              <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="ton@courriel.com" required>
+              <input id="newsletter-email" name="fields[email]" type="email" autocomplete="email" placeholder="ton@courriel.com" required>
+              <input type="hidden" name="ml-submit" value="1">
+              <input type="hidden" name="anticsrf" value="true">
               <button class="button button-dark" type="submit">Je m'inscris</button>
             </form>
             <div class="form-status" role="status" aria-live="polite" hidden></div>
@@ -249,5 +272,6 @@
     </footer>
     <script src="script.js"></script>
     <script async src="https://www.instagram.com/embed.js"></script>
+    <script data-goatcounter="https://shamynt.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </body>
 </html>

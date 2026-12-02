@@ -42,6 +42,39 @@ document.querySelectorAll(".js-form").forEach((form) => {
   });
 });
 
+// Newsletter (MailerLite)
+document.querySelectorAll(".js-ml").forEach((form) => {
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const status = form.parentElement.querySelector(".form-status");
+    const button = form.querySelector("button[type='submit']");
+    const label = button.textContent;
+    button.disabled = true;
+    button.textContent = "Inscription...";
+    if (status) { status.hidden = true; status.className = "form-status"; }
+
+    try {
+      const response = await fetch(form.action, { method: "POST", body: new FormData(form) });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success === false) throw new Error();
+      form.reset();
+      if (status) {
+        status.textContent = "C'est fait ! Vérifie tes courriels pour confirmer ton inscription.";
+        status.hidden = false;
+      }
+    } catch (error) {
+      if (status) {
+        status.innerHTML = 'Oups, l&rsquo;inscription n&rsquo;a pas fonctionné. Réessaie ou écris à <a href="mailto:Shamynpro@gmail.com">Shamynpro@gmail.com</a>.';
+        status.classList.add("is-error");
+        status.hidden = false;
+      }
+    } finally {
+      button.disabled = false;
+      button.textContent = label;
+    }
+  });
+});
+
 // Reveal on scroll
 const revealed = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
