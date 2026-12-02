@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="assets/shamy-favicon.png">
-    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="stylesheet" href="styles.css?v=6">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -47,6 +47,8 @@
     </script>
   </head>
   <body>
+    <div class="cursor-spot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
     <header class="site-header rise">
       <div class="wrap">
         <a class="brand" href="index.html">Shamy</a>
@@ -70,7 +72,7 @@
         <div class="wrap">
           <div class="hero-copy">
             <p class="eyebrow rise d1"><span class="blink" aria-hidden="true">●</span> Humoriste · Montréal</p>
-            <h1 class="rise d2">Shamy</h1>
+            <h1 class="rise d2 kinetic-wrap"><span class="sr-only">Shamy</span><span class="kinetic" aria-hidden="true"><span style="--i:0">S</span><span style="--i:1">h</span><span style="--i:2">a</span><span style="--i:3">m</span><span style="--i:4">y</span></span></h1>
             <p class="lead rise d3">Stand-up, musique et projets vivants. La scène, les idées absurdes, les solos de guitare et les moments où le sérieux commence à déraper.</p>
             <div class="actions rise d4">
               <a class="button button-primary pulse" href="#shows">Voir les shows</a>
@@ -215,15 +217,53 @@
         </div>
       </section>
 
-      <section id="bio" class="section">
-        <div class="wrap split">
-          <div class="split-photo reveal">
-            <img src="assets/shamy-ecriture.jpg" alt="Shamy qui écrit dans un carnet" loading="lazy">
-          </div>
-          <div class="split-copy reveal">
+      <section id="bio" class="section story">
+        <div class="wrap">
+          <div class="story-intro reveal">
             <h2>Bio</h2>
-            <p>Basé à Montréal depuis 2019, Shamy fait du stand-up, de la musique, des chroniques et des projets qui lui donnent envie de dire oui. On l'a vu notamment au Bordel, à Terrebonne et au Bar Le Jockey.</p>
-            <p>Son univers est direct, vivant et un peu imprévisible. Une observation simple peut devenir un détour absurde, une idée de scène, un personnage ou un morceau.</p>
+            <p class="lead">Basé à Montréal depuis 2019, Shamy fait du stand-up, de la musique, des chroniques et des projets qui lui donnent envie de dire oui. Son univers est direct, vivant et un peu imprévisible : une observation simple peut devenir un détour absurde, une idée de scène, un personnage ou un morceau.</p>
+          </div>
+          <div class="story-layout">
+            <div class="story-media" aria-hidden="true">
+              <img class="is-on" src="assets/shamy-ecriture.jpg" alt="" data-step="0">
+              <img src="assets/album-where-it-all-begins-web.jpg" alt="" data-step="1" loading="lazy">
+              <img src="assets/shamy-scene-rayures.jpg" alt="" data-step="2" loading="lazy">
+              <img src="assets/professionnel-archive-3.jpg" alt="" data-step="3" loading="lazy">
+              <img src="assets/recap-2026-affiche.jpg" alt="" data-step="4" loading="lazy">
+              <span class="story-year">2019</span>
+            </div>
+            <ol class="story-steps">
+              <li class="story-step is-on" data-year="2019">
+                <span class="story-dot" aria-hidden="true"></span>
+                <p class="eyebrow">2019</p>
+                <h3>Arrivée à Montréal</h3>
+                <p>Une nouvelle ville, un carnet, et beaucoup trop d'observations à mettre quelque part.</p>
+              </li>
+              <li class="story-step" data-year="2022">
+                <span class="story-dot" aria-hidden="true"></span>
+                <p class="eyebrow violet">2022</p>
+                <h3>Where It All Begins</h3>
+                <p>Guitariste et producteur, il sort son EP sous le nom de Shamy N.</p>
+              </li>
+              <li class="story-step" data-year="Scène">
+                <span class="story-dot" aria-hidden="true"></span>
+                <p class="eyebrow">La scène</p>
+                <h3>Les micros ouverts</h3>
+                <p>Le stand-up devient une habitude : le Bordel, Terrebonne, les soirées où on teste tout.</p>
+              </li>
+              <li class="story-step" data-year="2026">
+                <span class="story-dot" aria-hidden="true"></span>
+                <p class="eyebrow violet">20 juin 2026</p>
+                <h3>Professionnel</h3>
+                <p>2 × 30 minutes avec Moussa Fellahi au Bar Le Jockey. Salle pleine.</p>
+              </li>
+              <li class="story-step" data-year="12.12">
+                <span class="story-dot" aria-hidden="true"></span>
+                <p class="eyebrow">12 décembre 2026</p>
+                <h3>RECAP.2026</h3>
+                <p>Le prochain chapitre, dans un lieu secret. <a href="#shows">Voir le show</a></p>
+              </li>
+            </ol>
           </div>
         </div>
       </section>
@@ -276,7 +316,7 @@
         </nav>
       </div>
     </footer>
-    <script src="script.js?v=5"></script>
+    <script src="script.js?v=6"></script>
     <script async src="https://www.instagram.com/embed.js"></script>
     <script data-goatcounter="https://shamynt.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </body>

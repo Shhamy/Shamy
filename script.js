@@ -176,3 +176,123 @@ document.querySelectorAll(".carousel").forEach((carousel) => {
   window.addEventListener("load", update);
   update();
 });
+
+/* ===== Motion v2 ===== */
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const lerp = (a, b, t) => a + (b - a) * t;
+
+// 1. Spotlight cursor
+(() => {
+  const spot = document.querySelector(".cursor-spot");
+  const ring = document.querySelector(".cursor-ring");
+  if (!spot || !ring || reduceMotion || !finePointer) return;
+  let mx = innerWidth / 2, my = innerHeight / 2, sx = mx, sy = my, rx = mx, ry = my;
+  addEventListener("pointermove", (e) => {
+    mx = e.clientX; my = e.clientY;
+    document.documentElement.classList.add("has-cursor");
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => document.documentElement.classList.remove("has-cursor"));
+  addEventListener("pointerdown", () => ring.classList.add("is-down"));
+  addEventListener("pointerup", () => ring.classList.remove("is-down"));
+  document.addEventListener("pointerover", (e) => {
+    ring.classList.toggle("is-hover", !!e.target.closest("a, button, .embed-card, input, textarea"));
+  });
+  (function loop() {
+    sx = lerp(sx, mx, 0.08); sy = lerp(sy, my, 0.08);
+    rx = lerp(rx, mx, 0.35); ry = lerp(ry, my, 0.35);
+    spot.style.transform = `translate3d(${sx}px, ${sy}px, 0)`;
+    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+    requestAnimationFrame(loop);
+  })();
+})();
+
+// 3. Story bio: active step, photo swap, progress line
+(() => {
+  const steps = Array.from(document.querySelectorAll(".story-step"));
+  if (!steps.length) return;
+  const list = document.querySelector(".story-steps");
+  const imgs = Array.from(document.querySelectorAll(".story-media img"));
+  const year = document.querySelector(".story-year");
+  let current = 0;
+  const activate = (i) => {
+    if (i === current) return;
+    current = i;
+    steps.forEach((s, j) => s.classList.toggle("is-on", j === i));
+    imgs.forEach((img, j) => img.classList.toggle("is-on", j === i));
+    if (year) {
+      year.textContent = steps[i].dataset.year;
+      year.classList.remove("flip"); void year.offsetWidth; year.classList.add("flip");
+    }
+  };
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) activate(steps.indexOf(e.target)); });
+    }, { rootMargin: "-58% 0px -30% 0px" });
+    steps.forEach((s) => io.observe(s));
+  }
+  const progress = () => {
+    const r = list.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
+    list.style.setProperty("--progress", p.toFixed(3));
+  };
+  addEventListener("scroll", () => requestAnimationFrame(progress), { passive: true });
+  progress();
+})();
+
+// 5. Magnetic buttons + 3D tilt
+(() => {
+  if (reduceMotion || !finePointer) return;
+  document.querySelectorAll(".button, .car-btn, .social-card").forEach((el) => {
+    el.classList.add("magnetic");
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) * 0.3;
+      const y = (e.clientY - r.top - r.height / 2) * 0.4;
+      el.style.translate = el.classList.contains("car-btn")
+        ? `${x.toFixed(1)}px calc(-50% + ${y.toFixed(1)}px)`
+        : `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+    });
+    el.addEventListener("pointerleave", () => { el.style.translate = ""; });
+  });
+  document.querySelectorAll(".card, .album, .show-poster, .split-photo, .press-photo .frame").forEach((el) => {
+    el.classList.add("tilt");
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transition = "transform .1s";
+      el.style.transform = `perspective(900px) rotateY(${(px * 10).toFixed(2)}deg) rotateX(${(-py * 10).toFixed(2)}deg) scale(1.02)`;
+    });
+    el.addEventListener("pointerleave", () => {
+      el.style.transition = "transform .6s cubic-bezier(.2,.8,.2,1)";
+      el.style.transform = "";
+    });
+  });
+})();
+
+// 6. Marquee speed follows scroll velocity
+(() => {
+  const band = document.querySelector(".band");
+  const track = band && band.querySelector(".marquee");
+  if (!track || reduceMotion) return;
+  document.documentElement.classList.add("js-marquee");
+  let x = 0, speed = 1.2, target = 1.2, lastY = scrollY, hover = false, dir = 1;
+  band.addEventListener("pointerenter", () => { hover = true; });
+  band.addEventListener("pointerleave", () => { hover = false; });
+  addEventListener("scroll", () => {
+    const dy = scrollY - lastY; lastY = scrollY;
+    if (dy !== 0) dir = dy > 0 ? 1 : -1;
+    target = Math.min(14, 1.2 + Math.abs(dy) * 0.25);
+  }, { passive: true });
+  (function loop() {
+    target = lerp(target, 1.2, 0.04);
+    speed = lerp(speed, hover ? 0 : target, 0.1);
+    const half = track.scrollWidth / 2;
+    x -= speed * dir;
+    if (x <= -half) x += half;
+    if (x > 0) x -= half;
+    track.style.transform = `translate3d(${x}px, 0, 0)`;
+    requestAnimationFrame(loop);
+  })();
+})();
