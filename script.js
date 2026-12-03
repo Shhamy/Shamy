@@ -304,3 +304,92 @@ const lerp = (a, b, t) => a + (b - a) * t;
     requestAnimationFrame(loop);
   })();
 })();
+
+/* ===== Motion v3 ===== */
+// 1. Défilement fluide (Lenis)
+let lenis = null;
+if (window.Lenis && !reduceMotion) {
+  lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1, smoothWheel: true });
+  (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
+      const target = a.hash && a.hash.length > 1 && document.querySelector(a.hash);
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: -80, duration: 1.3 });
+      history.replaceState(null, "", a.hash);
+    });
+  });
+}
+
+// Petits outils de défilement
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+const onScrollFrame = (() => {
+  const fns = [];
+  let queued = false;
+  const run = () => { queued = false; fns.forEach((f) => f()); };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
+  addEventListener("resize", run);
+  return (f) => { fns.push(f); f(); };
+})();
+
+// 2. Moments : les mots s'allument, la ligne se trace
+document.querySelectorAll(".moment").forEach((m) => {
+  const words = Array.from(m.querySelectorAll(".w"));
+  const path = m.querySelector(".moment-arc path");
+  const dot = m.querySelector(".moment-dot");
+  const svg = m.querySelector(".moment-arc");
+  const stage = m.querySelector(".moment-stage");
+  const len = path ? path.getTotalLength() : 0;
+  if (path) { path.style.strokeDasharray = len; path.style.strokeDashoffset = len; }
+  if (reduceMotion) { words.forEach((w) => w.classList.add("on")); return; }
+  onScrollFrame(() => {
+    const r = m.getBoundingClientRect();
+    const p = clamp01(-r.top / Math.max(1, r.height - innerHeight));
+    const lit = Math.round(clamp01(p * 1.35) * words.length);
+    words.forEach((w, i) => w.classList.toggle("on", i < lit));
+    if (path) {
+      const q = clamp01(p * 1.15);
+      path.style.strokeDashoffset = len * (1 - q);
+      const pt = path.getPointAtLength(len * q);
+      const ctm = svg.getScreenCTM();
+      const sr = stage.getBoundingClientRect();
+      if (ctm) {
+        const x = ctm.a * pt.x + ctm.c * pt.y + ctm.e - sr.left;
+        const y = ctm.b * pt.x + ctm.d * pt.y + ctm.f - sr.top;
+        dot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      }
+      dot.style.opacity = q > 0.01 && q < 0.999 ? 1 : 0;
+    }
+  });
+});
+
+// 3. Accueil épinglé
+(() => {
+  const main = document.querySelector("main.pin-hero");
+  const hero = main && main.querySelector(".hero");
+  if (!hero || reduceMotion) return;
+  const shade = document.createElement("div");
+  shade.className = "hero-shade";
+  hero.appendChild(shade);
+  const check = () => main.classList.toggle("is-pinned", innerWidth >= 900 && hero.offsetHeight <= innerHeight);
+  check();
+  addEventListener("resize", check);
+  onScrollFrame(() => {
+    if (!main.classList.contains("is-pinned")) { shade.style.opacity = 0; return; }
+    shade.style.opacity = (clamp01(scrollY / innerHeight) * 0.85).toFixed(3);
+  });
+})();
+
+// 4. Vinyle : sort de la pochette au défilement
+(() => {
+  const wrap = document.querySelector(".vinyl-sleeve");
+  if (!wrap || reduceMotion) return;
+  const vinyl = wrap.querySelector(".vinyl");
+  onScrollFrame(() => {
+    if (document.documentElement.classList.contains("music-playing")) { vinyl.style.removeProperty("--slide"); return; }
+    const r = wrap.getBoundingClientRect();
+    const p = clamp01((innerHeight - r.top) / (innerHeight * 0.75));
+    vinyl.style.setProperty("--slide", `${(p * 40).toFixed(1)}%`);
+  });
+})();

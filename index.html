@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="assets/shamy-favicon.png">
-    <link rel="stylesheet" href="styles.css?v=10">
+    <link rel="stylesheet" href="styles.css?v=12">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -61,11 +61,11 @@
           <a href="medias.html">réseaux</a>
           <a href="presse.html">presse</a>
         </nav>
-        <a class="button button-primary button-small" href="pro.html#demande">me booker</a>
+        <a class="button button-primary button-small btn-spot" href="pro.html#demande">me booker</a>
       </div>
     </header>
 
-    <main id="top">
+    <main id="top" class="pin-hero">
       <section class="hero">
         <div class="spot spot-orange" aria-hidden="true"></div>
         <div class="spot spot-violet" aria-hidden="true"></div>
@@ -117,7 +117,7 @@
               </div>
               <p class="muted" style="font-size: 18px">Shamy et Moussa. Trente minutes chacun, que du neuf. L'adresse? Tu l'auras en réservant.</p>
               <div class="actions" style="padding-top: 8px">
-                <a class="button button-primary pulse" href="https://ig.me/m/shamynt_">réserver par DM</a>
+                <a class="button button-primary pulse btn-spot" href="https://ig.me/m/shamynt_">réserver par DM</a>
                 <a class="button button-outline" href="#infolettre">m'avertir des prochaines dates</a>
               </div>
             </div>
@@ -173,6 +173,15 @@
         </div>
       </section>
 
+
+      <section class="moment" id="moment-scene" aria-label="Une heure de stand-up. Une salle pleine. Et ce n'est que le début.">
+        <div class="moment-stage">
+          <svg class="moment-arc" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true"><path d="M -40 380 Q 480 -140 1040 300"/></svg>
+          <span class="moment-dot" aria-hidden="true"></span>
+          <p class="eyebrow moment-eyebrow">20 juin 2026 · Bar Le Jockey</p>
+          <p class="moment-text" aria-hidden="true"><span class="w">Une</span> <span class="w">heure</span> <span class="w">de</span> <span class="w">stand-up.</span> <span class="w">Une</span> <span class="w hot">salle</span> <span class="w hot">pleine.</span> <span class="w">Et</span> <span class="w">ce</span> <span class="w">n'est</span> <span class="w">que</span> <span class="w">le</span> <span class="w hot">début.</span></p>
+        </div>
+      </section>
       <section id="extraits" class="section">
         <div class="wrap">
           <div class="section-head reveal">
@@ -226,11 +235,23 @@
         </div>
       </section>
 
+
+      <section class="moment" id="moment-musique" aria-label="Avant les blagues, il y avait la guitare.">
+        <div class="moment-stage">
+          <svg class="moment-arc" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true"><path d="M -40 380 Q 480 -140 1040 300"/></svg>
+          <span class="moment-dot" aria-hidden="true"></span>
+          <p class="eyebrow moment-eyebrow">Where It All Begins · 2022</p>
+          <p class="moment-text" aria-hidden="true"><span class="w">Avant</span> <span class="w">les</span> <span class="w">blagues,</span> <span class="w">il</span> <span class="w">y</span> <span class="w">avait</span> <span class="w">la</span> <span class="w hot">guitare.</span></p>
+        </div>
+      </section>
       <section id="musique" class="section section-music">
         <div class="wrap music-layout">
-          <a class="album reveal" href="https://open.spotify.com/album/5H4z5VZfyiTPZnjE9WhQjB">
-            <img src="assets/musique/pochette-640.jpg" alt="Pochette de l'EP Where It All Begins de Shamy N" loading="lazy">
-          </a>
+          <div class="album-wrap reveal">
+            <button class="vinyl-sleeve" type="button" data-player-play="" aria-label="Écouter les temps forts de Where It All Begins">
+              <span class="vinyl" aria-hidden="true"><span class="vinyl-spin"><span class="vinyl-label"><img src="assets/musique/pochette-640.jpg" alt=""></span></span></span>
+              <span class="sleeve"><img src="assets/musique/pochette-640.jpg" alt="Pochette de l'EP Where It All Begins de Shamy N"></span>
+            </button>
+          </div>
           <div class="music-copy reveal">
             <p class="eyebrow violet">Quand le micro est coupé</p>
             <h2>Musique</h2>
@@ -350,8 +371,9 @@
         </nav>
       </div>
     </footer>
-    <script src="script.js?v=10"></script>
-    <script src="player.js?v=10"></script>
+    <script src="lenis.min.js"></script>
+    <script src="script.js?v=12"></script>
+    <script src="player.js?v=12"></script>
     <script async src="https://www.instagram.com/embed.js"></script>
     <script data-goatcounter="https://shamynt.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </body>

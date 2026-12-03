@@ -118,6 +118,7 @@
   }
   function setPlaying(p) {
     state.playing = p;
+    document.documentElement.classList.toggle("music-playing", p);
     syncTracks();
     root.classList.toggle("is-playing", p);
     $(".pl-play").innerHTML = p ? I.pause : I.play;

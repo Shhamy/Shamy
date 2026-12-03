@@ -583,3 +583,78 @@ body.has-player { padding-bottom: 96px; }
   .hero h1 { font-size: clamp(56px, 18vw, 80px); }
   .music-copy .actions .button { flex: 1; text-align: center; }
 }
+
+/* ===== Motion v3 (inspiré des « moments ») ===== */
+
+/* 1. Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* 2. Moments plein écran */
+.moment { position: relative; height: 210vh; z-index: 2; background: var(--bg); }
+.moment-stage {
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 28px;
+  padding: 0 6vw; text-align: center;
+}
+.moment-arc { position: absolute; inset: 8% -2% auto; width: 104%; height: 70%; overflow: visible; pointer-events: none; }
+.moment-arc path { fill: none; stroke: var(--orange); stroke-width: 1.6; opacity: .85; }
+.moment-dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 12px var(--orange), 0 0 32px rgba(255,91,46,.7); opacity: 0; pointer-events: none; will-change: transform; }
+.moment-eyebrow { color: var(--muted); letter-spacing: 4px; position: relative; }
+.moment-text {
+  position: relative; margin: 0; max-width: 1100px;
+  font-family: "Anton", Impact, sans-serif; text-transform: uppercase; line-height: 1.02;
+  font-size: clamp(44px, 7.4vw, 112px);
+}
+.moment-text .w { display: inline-block; color: var(--text); opacity: .12; transform: translateY(.12em); transition: opacity .45s, transform .6s cubic-bezier(.2,.8,.2,1), color .45s, text-shadow .45s; }
+.moment-text .w.on { opacity: 1; transform: none; }
+.moment-text .w.hot.on { color: var(--orange); text-shadow: 0 0 40px rgba(255,91,46,.45); }
+@media (max-width: 640px) { .moment { height: 180vh; } .moment-text { font-size: clamp(38px, 12vw, 64px); } }
+
+/* 3. Accueil épinglé (activé par JS si l'accueil tient dans l'écran) */
+main.pin-hero.is-pinned > .hero { position: sticky; top: 0; z-index: 0; }
+:where(main.pin-hero.is-pinned > :not(.hero)) { position: relative; z-index: 2; background-color: var(--bg); }
+.hero-shade { position: absolute; inset: 0; background: var(--bg); opacity: 0; pointer-events: none; z-index: 3; }
+
+/* 4. Vinyle qui sort de la pochette */
+.album-wrap { flex: 1 1 380px; max-width: 520px; min-width: 0; }
+.vinyl-sleeve { position: relative; display: block; width: 100%; aspect-ratio: 1.42; padding: 0; border: 0; background: none; cursor: pointer; }
+.sleeve, .vinyl { position: absolute; top: 0; left: 0; width: 70.4%; aspect-ratio: 1; }
+.sleeve { z-index: 2; border-radius: 10px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.55); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.sleeve img { width: 100%; height: 100%; object-fit: cover; }
+.vinyl-sleeve:hover .sleeve { transform: rotate(-2deg) translateY(-4px); }
+.vinyl { z-index: 1; transform: translateX(var(--slide, 40%)); transition: transform .2s linear; }
+.vinyl-spin {
+  position: absolute; inset: 3%; border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 17%, rgba(255,255,255,.05) 17.5% 18%, transparent 18.5%),
+    repeating-radial-gradient(circle, #141015 0 2px, #1d171f 2px 3px),
+    #141015;
+  box-shadow: 0 20px 50px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.06);
+  animation: spin 2.4s linear infinite; animation-play-state: paused;
+}
+.vinyl-spin::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 30deg, transparent 0 12%, rgba(255,255,255,.09) 16%, transparent 22% 62%, rgba(255,255,255,.07) 66%, transparent 72%); }
+.vinyl-label { position: absolute; inset: 33%; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 3px #0c090d; }
+.vinyl-label img { width: 100%; height: 100%; object-fit: cover; }
+.vinyl-label::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9%; height: 9%; margin: -4.5% 0 0 -4.5%; border-radius: 50%; background: var(--bg); }
+html.music-playing .vinyl-spin { animation-play-state: running; }
+html.music-playing .vinyl { --slide: 42%; }
+
+/* 5. Bouton projecteur */
+.btn-spot { position: relative; overflow: hidden; isolation: isolate; }
+.btn-spot::after {
+  content: ""; position: absolute; top: -50%; bottom: -50%; left: -60%; width: 40%; z-index: -1;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent);
+  transform: skewX(-20deg); animation: spot-sweep 4.2s cubic-bezier(.6,0,.2,1) infinite;
+}
+@keyframes spot-sweep { 0%, 62% { left: -60%; } 100% { left: 130%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .moment { height: auto; }
+  .moment-stage { position: relative; height: auto; padding: 120px 6vw; }
+  .moment-text .w { opacity: 1; transform: none; }
+  .moment-text .w.hot { color: var(--orange); }
+  .moment-arc { display: none; }
+  .vinyl { --slide: 40%; }
+}
