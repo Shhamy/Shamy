@@ -1,16 +1,16 @@
 // Mini-lecteur : Where It All Begins (Shamy N)
 (() => {
   const TRACKS = [
-    { title: "Fire", src: "assets/musique/01-fire.mp3" },
-    { title: "Through The Mist", src: "assets/musique/02-through-the-mist.mp3" },
-    { title: "Anxiety & Prosperity", src: "assets/musique/03-anxiety-and-prosperity.mp3" },
-    { title: "Goodbyes", src: "assets/musique/04-goodbyes.mp3" },
-    { title: "Valse", src: "assets/musique/05-valse.mp3" },
-    { title: "Hope", src: "assets/musique/06-hope.mp3" }
+    { title: "Fire", src: "assets/musique/extrait-01-fire.mp3" },
+    { title: "Through The Mist", src: "assets/musique/extrait-02-through-the-mist.mp3" },
+    { title: "Anxiety & Prosperity", src: "assets/musique/extrait-03-anxiety-and-prosperity.mp3" },
+    { title: "Goodbyes", src: "assets/musique/extrait-04-goodbyes.mp3" },
+    { title: "Valse", src: "assets/musique/extrait-05-valse.mp3" },
+    { title: "Hope", src: "assets/musique/extrait-06-hope.mp3" }
   ];
   const COVER = "assets/musique/pochette-640.jpg";
   const SPOTIFY = "https://open.spotify.com/album/5H4z5VZfyiTPZnjE9WhQjB";
-  const KEY = "shamy-player";
+  const KEY = "shamy-player-extraits";
 
   const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const I = {
@@ -31,11 +31,11 @@
 
   const root = document.createElement("aside");
   root.className = "player";
-  root.setAttribute("aria-label", "Lecteur de musique : Where It All Begins");
+  root.setAttribute("aria-label", "Lecteur : les temps forts de Where It All Begins");
   root.innerHTML = `
-    <button class="pl-launch" type="button" aria-label="Ouvrir le lecteur de musique">
+    <button class="pl-launch" type="button" aria-label="Découvre ma musique : ouvrir le lecteur">
       <span class="pl-launch-cover"><img src="${COVER}" alt=""></span>
-      <span class="pl-launch-text"><b>Mets la musique</b><small>Where It All Begins · Shamy N</small></span>
+      <span class="pl-launch-text"><b>Découvre ma musique</b><small>Les temps forts de Where It All Begins</small></span>
       <span class="pl-launch-icon">${I.headphones}</span>
     </button>
     <div class="pl-panel">
@@ -43,7 +43,7 @@
         <div class="pl-cover"><img src="${COVER}" alt="Pochette de Where It All Begins"></div>
         <div class="pl-info">
           <div class="pl-title-wrap"><span class="pl-title" aria-live="polite"></span></div>
-          <span class="pl-artist">Shamy N · Where It All Begins</span>
+          <span class="pl-artist">Temps fort · Shamy N</span>
           <span class="pl-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
         <button class="pl-icon pl-close" type="button" aria-label="Réduire le lecteur">${I.close}</button>
@@ -67,7 +67,7 @@
       </div>
       <div class="pl-foot">
         <span class="pl-count"></span>
-        <a class="pl-spotify" href="${SPOTIFY}" target="_blank" rel="noopener">Écouter sur Spotify →</a>
+        <a class="pl-spotify" href="${SPOTIFY}" target="_blank" rel="noopener">Version complète sur Spotify →</a>
       </div>
     </div>`;
   document.body.appendChild(root);
@@ -91,16 +91,16 @@
     state.i = (i + TRACKS.length) % TRACKS.length;
     const tr = TRACKS[state.i];
     audio.src = tr.src;
-    if (time) audio.addEventListener("loadedmetadata", () => { audio.currentTime = time; }, { once: true });
+    if (time) audio.addEventListener("loadedmetadata", () => { if (time < audio.duration - 1) audio.currentTime = time; }, { once: true });
     const title = $(".pl-title");
     title.textContent = tr.title;
     title.classList.remove("is-long");
     requestAnimationFrame(() => title.classList.toggle("is-long", title.scrollWidth > title.parentElement.clientWidth));
-    $(".pl-count").textContent = `Titre ${state.i + 1} / ${TRACKS.length}`;
+    $(".pl-count").textContent = `Extrait ${state.i + 1} / ${TRACKS.length}`;
     syncTracks();
     if ("mediaSession" in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: tr.title, artist: "Shamy N", album: "Where It All Begins",
+        title: `${tr.title} (extrait)`, artist: "Shamy N", album: "Where It All Begins",
         artwork: [{ src: COVER, sizes: "640x640", type: "image/jpeg" }]
       });
     }
