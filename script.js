@@ -1,3 +1,11 @@
+// Bascule automatique avant / après une date (ex. après RECAP.2026)
+(() => {
+  const now = Date.now();
+  const at = (d) => new Date(`${d}T00:00:00-05:00`).getTime();
+  document.querySelectorAll("[data-before]").forEach((el) => { if (now >= at(el.dataset.before)) el.hidden = true; });
+  document.querySelectorAll("[data-after]").forEach((el) => { if (now >= at(el.dataset.after)) el.hidden = false; });
+})();
+
 // Instagram embeds
 window.addEventListener("load", () => {
   if (window.instgrm) window.instgrm.Embeds.process();
@@ -273,7 +281,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 
 // 6. Marquee speed follows scroll velocity
 (() => {
-  const band = document.querySelector(".band");
+  const band = document.querySelector(".band:not([hidden])");
   const track = band && band.querySelector(".marquee");
   if (!track || reduceMotion) return;
   document.documentElement.classList.add("js-marquee");

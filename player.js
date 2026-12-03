@@ -97,6 +97,7 @@
     title.classList.remove("is-long");
     requestAnimationFrame(() => title.classList.toggle("is-long", title.scrollWidth > title.parentElement.clientWidth));
     $(".pl-count").textContent = `Titre ${state.i + 1} / ${TRACKS.length}`;
+    syncTracks();
     if ("mediaSession" in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: tr.title, artist: "Shamy N", album: "Where It All Begins",
@@ -107,8 +108,17 @@
   async function play() {
     try { await audio.play(); } catch (e) { setPlaying(false); }
   }
+  function syncTracks() {
+    document.querySelectorAll(".track[data-player-play]").forEach((b) => {
+      const on = Number(b.dataset.playerPlay) === state.i;
+      b.classList.toggle("is-current", on);
+      b.classList.toggle("is-playing", on && state.playing);
+      b.setAttribute("aria-pressed", String(on && state.playing));
+    });
+  }
   function setPlaying(p) {
     state.playing = p;
+    syncTracks();
     root.classList.toggle("is-playing", p);
     $(".pl-play").innerHTML = p ? I.pause : I.play;
     $(".pl-play").setAttribute("aria-label", p ? "Pause" : "Lecture");
@@ -188,7 +198,11 @@
     btn.addEventListener("click", (e) => {
       e.preventDefault();
       setOpen(true);
-      if (btn.dataset.playerPlay !== "") { load(Number(btn.dataset.playerPlay)); }
+      if (btn.dataset.playerPlay !== "") {
+        const i = Number(btn.dataset.playerPlay);
+        if (i === state.i && !audio.paused) { audio.pause(); return; }
+        if (i !== state.i) load(i);
+      }
       play();
     });
   });

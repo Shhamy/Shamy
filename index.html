@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Shamy | Humoriste à Montréal</title>
-    <meta name="description" content="Site officiel de Shamy : stand-up, musique, spectacles et demandes professionnelles. Prochain show : RECAP.2026, le 12 décembre.">
+    <meta name="description" content="Site officiel de Shamy : stand-up, musique, spectacles et demandes professionnelles.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Shamy">
     <meta property="og:title" content="Shamy | Humoriste à Montréal">
-    <meta property="og:description" content="Stand-up, musique et projets vivants. Prochain show : RECAP.2026, le 12 décembre.">
+    <meta property="og:description" content="Stand-up, musique et projets vivants.">
     <meta property="og:image" content="https://shhamy.github.io/Shamy/assets/shamy-og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="assets/shamy-favicon.png">
-    <link rel="stylesheet" href="styles.css?v=7">
+    <link rel="stylesheet" href="styles.css?v=8">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -85,17 +85,24 @@
         </div>
       </section>
 
-      <a class="band" href="#shows" aria-label="RECAP.2026, le 12 décembre, lieu secret. Voir le show.">
+      <a class="band" data-before="2026-12-13" href="#shows" aria-label="RECAP.2026, le 12 décembre, lieu secret. Voir le show.">
         <div class="marquee" aria-hidden="true">
           <span>RECAP.2026</span><span class="dot">•</span><span>12 décembre</span><span class="dot">•</span><span>Lieu secret</span><span class="dot">•</span><span>Shamy &amp; Moussa</span><span class="dot">•</span><span>Réserve ta place</span><span class="dot">•</span>
           <span>RECAP.2026</span><span class="dot">•</span><span>12 décembre</span><span class="dot">•</span><span>Lieu secret</span><span class="dot">•</span><span>Shamy &amp; Moussa</span><span class="dot">•</span><span>Réserve ta place</span><span class="dot">•</span>
         </div>
       </a>
+      <a class="band" data-after="2026-12-13" hidden href="#infolettre" aria-label="Prochaines dates bientôt. Inscris-toi à l'infolettre.">
+        <div class="marquee" aria-hidden="true">
+          <span>Stand-up</span><span class="dot">•</span><span>Musique</span><span class="dot">•</span><span>Montréal</span><span class="dot">•</span><span>Prochaines dates bientôt</span><span class="dot">•</span><span>Inscris-toi à l'infolettre</span><span class="dot">•</span>
+          <span>Stand-up</span><span class="dot">•</span><span>Musique</span><span class="dot">•</span><span>Montréal</span><span class="dot">•</span><span>Prochaines dates bientôt</span><span class="dot">•</span><span>Inscris-toi à l'infolettre</span><span class="dot">•</span>
+        </div>
+      </a>
 
       <section id="shows" class="section section-shows">
         <div class="wrap">
-          <h2 class="reveal" style="margin-bottom: 32px">Prochain show</h2>
-          <div class="show-card reveal">
+          <h2 class="reveal" style="margin-bottom: 32px" data-before="2026-12-13">Prochain show</h2>
+          <h2 class="reveal" style="margin-bottom: 32px" data-after="2026-12-13" hidden>Prochaines dates</h2>
+          <div class="show-card reveal" data-before="2026-12-13">
             <div class="show-poster">
               <img src="assets/recap-2026-affiche.jpg" alt="Affiche de RECAP.2026 avec Shamy et Moussa, 12 décembre, lieu secret">
             </div>
@@ -115,11 +122,31 @@
               </div>
             </div>
           </div>
+          <div class="show-card reveal" data-after="2026-12-13" hidden>
+            <div class="show-info" style="padding: 24px">
+              <h3 style="font-size: clamp(36px, 5vw, 56px)">Nouvelles dates bientôt</h3>
+              <p class="muted" style="font-size: 18px; max-width: 620px">Le prochain spectacle est en préparation. Inscris-toi à l'infolettre pour être le premier au courant, ou suis-moi sur Instagram.</p>
+              <div class="actions" style="padding-top: 8px">
+                <a class="button button-primary" href="#infolettre">M'inscrire à l'infolettre</a>
+                <a class="button button-outline" href="https://www.instagram.com/shamynt_/">Instagram</a>
+              </div>
+            </div>
+          </div>
 
           <div class="archive">
             <div class="reveal">
-              <p class="eyebrow" style="color: var(--bg)">Archive</p>
-              <h3 style="font-size: clamp(36px, 4vw, 52px)">Professionnel</h3>
+              <p class="eyebrow" style="color: var(--bg)">Déjà joué</p>
+              <h3 style="font-size: clamp(36px, 4vw, 52px)">Archives</h3>
+            </div>
+            <div class="archive-row reveal" data-after="2026-12-13" hidden style="align-items: center">
+              <div class="show-poster" style="flex: 0 1 240px; min-width: 180px">
+                <img src="assets/recap-2026-affiche.jpg" alt="Affiche de RECAP.2026 avec Shamy et Moussa" loading="lazy">
+              </div>
+              <dl class="archive-facts">
+                <div><dt>Spectacle</dt><dd>RECAP.2026</dd></div>
+                <div><dt>Date</dt><dd>12 décembre 2026</dd></div>
+                <div><dt>Format</dt><dd>2 × 30 minutes de matériel inédit avec Moussa, dans un lieu secret</dd></div>
+              </dl>
             </div>
             <div class="archive-row reveal">
               <div class="archive-video">
@@ -129,6 +156,7 @@
                 </video>
               </div>
               <dl class="archive-facts">
+                <div><dt>Spectacle</dt><dd>Professionnel</dd></div>
                 <div><dt>Date</dt><dd>20 juin 2026</dd></div>
                 <div><dt>Lieu</dt><dd>Bar Le Jockey</dd></div>
                 <div><dt>Format</dt><dd>2 × 30 minutes de stand-up avec Moussa Fellahi</dd></div>
@@ -187,6 +215,12 @@
                 <iframe src="https://www.youtube-nocookie.com/embed/VKzkAfLOxN0?rel=0" title="Extrait vidéo de Shamy" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
               </div>
             </article>
+            <article class="embed-card">
+              <span class="tag violet">Musique</span>
+              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/ChflU3IAAlZ/" data-instgrm-version="14">
+                <a href="https://www.instagram.com/p/ChflU3IAAlZ/">Voir l'extrait musical sur Instagram</a>
+              </blockquote>
+            </article>
             </div>
           </div>
         </div>
@@ -200,20 +234,18 @@
           <div class="music-copy reveal">
             <p class="eyebrow violet">Quand le micro est coupé</p>
             <h2>Musique</h2>
-            <p class="lead">Guitariste et producteur. Mon EP <em>Where It All Begins</em>, sous le nom de Shamy N, est sur toutes les plateformes.</p>
+            <p class="lead">Guitariste et producteur. Mon EP <em>Where It All Begins</em>, sous le nom de Shamy N. Appuie sur un titre pour l'écouter ici.</p>
+            <ol class="tracklist" aria-label="Titres de l'album">
+              <li><button class="track" type="button" data-player-play="0"><span class="track-n">01</span><span class="track-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="track-title">Fire</span><span class="track-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="track-dur">1:16</span></button></li>
+              <li><button class="track" type="button" data-player-play="1"><span class="track-n">02</span><span class="track-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="track-title">Through The Mist</span><span class="track-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="track-dur">5:29</span></button></li>
+              <li><button class="track" type="button" data-player-play="2"><span class="track-n">03</span><span class="track-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="track-title">Anxiety &amp; Prosperity</span><span class="track-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="track-dur">7:04</span></button></li>
+              <li><button class="track" type="button" data-player-play="3"><span class="track-n">04</span><span class="track-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="track-title">Goodbyes</span><span class="track-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="track-dur">5:25</span></button></li>
+              <li><button class="track" type="button" data-player-play="4"><span class="track-n">05</span><span class="track-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="track-title">Valse</span><span class="track-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="track-dur">3:57</span></button></li>
+              <li><button class="track" type="button" data-player-play="5"><span class="track-n">06</span><span class="track-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="track-title">Hope</span><span class="track-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="track-dur">4:07</span></button></li>
+            </ol>
             <div class="actions">
               <a class="button button-violet" href="https://open.spotify.com/album/5H4z5VZfyiTPZnjE9WhQjB">Écouter sur Spotify</a>
-              <button class="button button-primary" type="button" data-player-play="">Écouter l'album ici</button>
-              <a class="button button-outline" href="#extrait-musical">Voir un extrait</a>
             </div>
-          </div>
-          <div id="extrait-musical" class="music-embed embed-grid">
-            <article class="embed-card reveal">
-              <span class="tag violet">Extrait musical</span>
-              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/ChflU3IAAlZ/" data-instgrm-version="14">
-                <a href="https://www.instagram.com/p/ChflU3IAAlZ/">Voir l'extrait musical sur Instagram</a>
-              </blockquote>
-            </article>
           </div>
         </div>
       </section>
@@ -262,7 +294,8 @@
                 <span class="story-dot" aria-hidden="true"></span>
                 <p class="eyebrow">12 décembre 2026</p>
                 <h3>RECAP.2026</h3>
-                <p>Le prochain chapitre, dans un lieu secret. <a href="#shows">Voir le show</a></p>
+                <p data-before="2026-12-13">Le prochain chapitre, dans un lieu secret. <a href="#shows">Voir le show</a></p>
+                <p data-after="2026-12-13" hidden>2 × 30 minutes de matériel inédit avec Moussa, dans un lieu secret.</p>
               </li>
             </ol>
           </div>
@@ -317,8 +350,8 @@
         </nav>
       </div>
     </footer>
-    <script src="script.js?v=7"></script>
-    <script src="player.js?v=7"></script>
+    <script src="script.js?v=8"></script>
+    <script src="player.js?v=8"></script>
     <script async src="https://www.instagram.com/embed.js"></script>
     <script data-goatcounter="https://shamynt.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </body>
