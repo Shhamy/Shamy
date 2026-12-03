@@ -35,7 +35,7 @@
   root.innerHTML = `
     <button class="pl-launch" type="button" aria-label="Découvre ma musique : ouvrir le lecteur">
       <span class="pl-launch-cover"><img src="${COVER}" alt=""></span>
-      <span class="pl-launch-text"><b>Découvre ma musique</b><small>Les temps forts de Where It All Begins</small></span>
+      <span class="pl-launch-text"><b>Découvre ma musique</b><small>Les meilleurs bouts de l'EP</small></span>
       <span class="pl-launch-icon">${I.headphones}</span>
     </button>
     <div class="pl-panel">
@@ -67,7 +67,7 @@
       </div>
       <div class="pl-foot">
         <span class="pl-count"></span>
-        <a class="pl-spotify" href="${SPOTIFY}" target="_blank" rel="noopener">Version complète sur Spotify →</a>
+        <a class="pl-spotify" href="${SPOTIFY}" target="_blank" rel="noopener">la version complète →</a>
       </div>
     </div>`;
   document.body.appendChild(root);
