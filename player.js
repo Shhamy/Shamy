@@ -173,7 +173,7 @@
     seeking = false;
   });
 
-  audio.addEventListener("play", () => setPlaying(true));
+  audio.addEventListener("play", () => { setPlaying(true); document.dispatchEvent(new CustomEvent("shamy:play", { detail: { i: state.i } })); });
   audio.addEventListener("pause", () => setPlaying(false));
   audio.addEventListener("ended", () => { load(state.i + 1); play(); });
   audio.addEventListener("loadedmetadata", () => { $(".pl-dur").textContent = fmt(audio.duration); });

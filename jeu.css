@@ -1,0 +1,94 @@
+/* ===== Version « jeu » ===== */
+.theme-jeu { --px: "Press Start 2P", monospace; }
+
+/* Barre de progression + bonhomme */
+.game-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 0; pointer-events: none; }
+.game-bar::before { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: var(--p, 0%); background: repeating-linear-gradient(90deg, var(--orange) 0 6px, transparent 6px 9px); }
+.game-flag { position: absolute; right: 10px; bottom: 2px; width: 14px; height: 22px; }
+.game-sprite {
+  position: absolute; left: 0; bottom: 2px; width: 36px; height: 48px; pointer-events: auto; cursor: pointer;
+  transform: translateX(var(--x, 0px)); image-rendering: pixelated;
+  padding: 0; border: 0; background: none; appearance: none; -webkit-appearance: none;
+}
+.game-sprite svg { width: 100%; height: 100%; display: block; shape-rendering: crispEdges; filter: drop-shadow(0 2px 0 rgba(0,0,0,.6)); }
+.game-sprite:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.game-sprite.flip svg { transform: scaleX(-1); }
+.game-sprite .fB { display: none; }
+.game-sprite.step .fA { display: none; }
+.game-sprite.step .fB { display: inline; }
+.game-sprite.tickle { animation: sprite-hop .35s steps(3); }
+@keyframes sprite-hop { 50% { margin-bottom: 10px; } }
+.game-bubble {
+  position: absolute; bottom: 46px; left: 50%; translate: -50% 0; white-space: nowrap;
+  font-family: var(--px); font-size: 8px; line-height: 1.5; padding: 6px 8px; color: var(--bg); background: var(--text);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); opacity: 0; transition: opacity .2s;
+}
+.game-bubble.show { opacity: 1; }
+
+/* Badges de niveau */
+.level-badge { display: inline-block; margin: 0 0 18px; font-family: var(--px); font-size: 12px; line-height: 1.6; text-transform: uppercase; padding: 8px 12px; background: var(--bg); color: var(--orange); box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px currentColor; }
+.level-badge.boss { color: var(--violet); }
+
+/* Transitions de niveau */
+.level { position: relative; height: 170vh; z-index: 2; background: var(--bg); }
+.level-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 0 6vw; }
+.level-blocks { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--cols, 16), 1fr); grid-auto-rows: 1fr; z-index: 3; pointer-events: none; }
+.level-blocks i { display: block; background: var(--c, var(--violet)); transform: scale(1); transition: transform .25s steps(3); }
+.level-blocks i.off { transform: scale(0); }
+.level-n { font-family: var(--px); font-size: clamp(14px, 1.6vw, 20px); color: var(--orange); letter-spacing: 2px; margin: 0; }
+.level-title { font-family: "Anton", Impact, sans-serif; text-transform: uppercase; font-size: clamp(64px, 12vw, 180px); line-height: .95; margin: 0; }
+.level-sub { color: var(--muted); font-size: 18px; margin: 0; }
+.level-hint { font-family: var(--px); font-size: 10px; color: var(--muted); margin: 24px 0 0; animation: blink 1.1s steps(2) infinite; }
+
+/* Succès */
+.trophy-btn {
+  position: fixed; left: 20px; bottom: 20px; z-index: 50; display: flex; align-items: center; gap: 8px;
+  font-family: var(--px); font-size: 10px; color: var(--text); background: var(--surface); border: 0; padding: 10px 12px; cursor: pointer;
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--orange);
+}
+.trophy-btn svg { width: 18px; height: 18px; shape-rendering: crispEdges; }
+.trophy-panel {
+  position: fixed; left: 20px; bottom: 76px; z-index: 50; width: min(340px, calc(100vw - 40px)); padding: 16px;
+  background: var(--surface); box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--violet), 0 20px 50px rgba(0,0,0,.5);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.trophy-panel h3 { font-family: var(--px); font-size: 11px; text-transform: none; color: var(--orange); }
+.trophy-panel ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.trophy-panel li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); }
+.trophy-panel li b { display: block; color: var(--text); font-size: 14px; }
+.trophy-panel li .ico { flex: none; width: 22px; height: 22px; display: grid; place-items: center; font-family: var(--px); font-size: 10px; background: var(--bg); color: var(--line); }
+.trophy-panel li.got .ico { background: var(--orange); color: var(--bg); }
+.toast-ach {
+  position: fixed; left: 50%; top: 96px; z-index: 70; translate: -50% -20px; opacity: 0; pointer-events: none;
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px; max-width: calc(100vw - 32px);
+  background: var(--bg); color: var(--text); box-shadow: 0 0 0 3px var(--orange), 0 0 0 6px var(--bg), 0 16px 40px rgba(0,0,0,.5);
+  transition: translate .45s steps(5), opacity .3s;
+}
+.toast-ach.show { translate: -50% 0; opacity: 1; }
+.toast-ach svg { width: 34px; height: 34px; flex: none; shape-rendering: crispEdges; }
+.toast-ach small { display: block; font-family: var(--px); font-size: 8px; color: var(--orange); margin-bottom: 6px; }
+.toast-ach b { font-family: var(--px); font-size: 11px; line-height: 1.5; font-weight: 400; }
+.toast-ach span.d { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+/* Mode 8-bit (secret) */
+html.mode-8bit h1, html.mode-8bit h2, html.mode-8bit h3, html.mode-8bit .marquee, html.mode-8bit .level-title, html.mode-8bit .brand { font-family: var(--px) !important; letter-spacing: 0; line-height: 1.25; }
+html.mode-8bit h2 { font-size: clamp(22px, 3.4vw, 44px); }
+html.mode-8bit .hero h1 { font-size: clamp(36px, 7vw, 84px); }
+html.mode-8bit .level-title { font-size: clamp(28px, 6vw, 80px); }
+html.mode-8bit .marquee { font-size: 24px; }
+html.mode-8bit img { image-rendering: pixelated; }
+html.mode-8bit body::after { content: ""; position: fixed; inset: 0; z-index: 80; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 2px, transparent 2px 4px); }
+html.mode-8bit .button, html.mode-8bit .card, html.mode-8bit .show-card, html.mode-8bit .embed-card, html.mode-8bit .newsletter, html.mode-8bit .hero-photo, html.mode-8bit .panel { border-radius: 0 !important; }
+
+@media (max-width: 640px) {
+  .trophy-btn { left: 12px; bottom: 84px; }
+  .trophy-panel { left: 12px; bottom: 140px; }
+  .toast-ach { top: 64px; }
+  .level { height: 150vh; }
+  .game-sprite { width: 24px; height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .level { height: auto; }
+  .level-stage { position: relative; height: auto; padding: 120px 6vw; }
+  .level-blocks { display: none; }
+}
