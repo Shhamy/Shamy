@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Menu du bar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#121110; --fg:#F4EFE6; --accent:#F2B33D; --line:#3A3631; --dots:#5A544C; --muted:#A39B8F; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+  body { font-family: Inter, system-ui, sans-serif; min-height: 100vh; display: flex; justify-content: center; }
+  main { width: 100%; max-width: 640px; padding: 48px 24px 40px; display: flex; flex-direction: column; min-height: 100vh; }
+  .display { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1; }
+  h1 { margin: 0; font-size: clamp(96px, 30vw, 180px); line-height: .9; }
+  .rule { height: 4px; background: var(--accent); margin: 28px 0 8px; }
+  .row { display: flex; align-items: baseline; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .row:last-of-type { border-bottom: 0; }
+  .row .display { font-size: clamp(36px, 11vw, 52px); }
+  .dots { flex: 1; border-bottom: 3px dotted var(--dots); }
+  .special { margin-top: 24px; padding: 22px 24px; background: var(--accent); color: var(--bg); display: flex; align-items: center; gap: 16px; }
+  .special .label { font-size: 14px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+  .special .name { font-size: clamp(34px, 10vw, 52px); }
+  .special .price { font-size: clamp(56px, 17vw, 84px); margin-left: auto; }
+  footer { margin-top: auto; padding-top: 40px; text-align: center; font-size: 14px; letter-spacing: .08em; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="display">Le bar</h1>
+  <div class="rule"></div>
+  <div class="row"><span class="display">Bière</span><span class="dots"></span><span class="display">6 $</span></div>
+  <div class="row"><span class="display">Vin</span><span class="dots"></span><span class="display">7 $</span></div>
+  <div class="row"><span class="display">Cocktail</span><span class="dots"></span><span class="display">9 $</span></div>
+  <div class="row"><span class="display">Shooter</span><span class="dots"></span><span class="display">4 $</span></div>
+  <div class="special">
+    <div><span class="label">Spécial</span><span class="display name">5 shooters</span></div>
+    <span class="display price">18 $</span>
+  </div>
+  <footer>Taxes incluses · Merci de boire avec modération</footer>
+</main>
+</body>
+</html>
