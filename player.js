@@ -109,7 +109,7 @@
     try { await audio.play(); } catch (e) { setPlaying(false); }
   }
   function syncTracks() {
-    document.querySelectorAll(".track[data-player-play]").forEach((b) => {
+    document.querySelectorAll(".song[data-player-play]").forEach((b) => {
       const on = Number(b.dataset.playerPlay) === state.i;
       b.classList.toggle("is-current", on);
       b.classList.toggle("is-playing", on && state.playing);
