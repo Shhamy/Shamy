@@ -84,7 +84,7 @@
       cps[i].classList.toggle("on", on);
       if (on && !reached.has(i)) {
         reached.add(i); jump();
-        say(`Niveau ${i + 2}!`, 1200);
+        say(`${lv.querySelector(".level-n").dataset.text.replace(/^./, (c) => c)}!`, 1200);
       }
     });
     const dy = scrollY - lastY;
@@ -129,24 +129,36 @@
     raf(() => {
       const r = lv.getBoundingClientRect();
       const span = Math.max(1, r.height - innerHeight);
-      const p = clamp01(-r.top / span);
-      const pre = clamp01((innerHeight - r.top) / innerHeight);
-      const n = Math.round(clamp01((p + pre * 0.25 - 0.18) / 0.4) * order.length);
+      const t = clamp01((innerHeight - r.top) / (innerHeight + span));   // de l'arrivée jusqu'à la fin de l'épinglage
+      const n = Math.round(clamp01((t - 0.12) / 0.42) * order.length);
       order.forEach((b, i) => b.classList.toggle("off", i < n));
-      stage.style.setProperty("--gy", `${(-p * 64).toFixed(1)}px`);
-      ghost.style.setProperty("--gp", `${((0.5 - p) * 80).toFixed(1)}px`);
-      ghost.style.setProperty("--gs", (1.15 - p * 0.15).toFixed(3));
+      stage.style.setProperty("--gy", `${(-t * 64).toFixed(1)}px`);
+      ghost.style.setProperty("--gp", `${((0.5 - t) * 80).toFixed(1)}px`);
+      ghost.style.setProperty("--gs", (1.15 - t * 0.15).toFixed(3));
       const vis = n > order.length * 0.55;
       lv.classList.toggle("show", vis);
       if (vis && !shown) {
         shown = true;
         let i = 0;
-        const t = setInterval(() => { label.textContent = full.slice(0, ++i); if (i >= full.length) clearInterval(t); }, 55);
+        const tm = setInterval(() => { label.textContent = full.slice(0, ++i); if (i >= full.length) clearInterval(tm); }, 55);
       }
       if (!vis && n === 0) { shown = false; label.textContent = ""; }
-      const l = clamp01((p - 0.45) / 0.4);
+      const l = clamp01((t - 0.5) / 0.4);
       load.style.setProperty("--load", `${Math.round(l * 10) * 10}%`);
       lv.classList.toggle("loaded", l >= 1);
+    });
+  });
+
+  /* ---------- Boutons « Niveau suivant » ---------- */
+  document.querySelectorAll("[data-next]").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      const target = document.querySelector(a.hash);
+      if (!target) return;
+      e.preventDefault();
+      jump();
+      say("C'est parti!", 900);
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      history.replaceState(null, "", a.hash);
     });
   });
 
